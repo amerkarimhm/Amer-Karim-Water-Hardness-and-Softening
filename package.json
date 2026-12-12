@@ -1,0 +1,19 @@
+{
+  "name": "amer-karim-water-hardness-and-softening",
+  "version": "1.0.0",
+  "description": "Water hardness from an EDTA titration, the degrees scales, the lime dose for temporary hardness and the usual bands - an Arabic chemistry study tool",
+  "main": "lib.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "chemistry",
+    "water",
+    "hardness",
+    "titration",
+    "arabic",
+    "thanawiya"
+  ],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
