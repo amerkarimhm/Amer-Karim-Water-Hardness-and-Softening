@@ -10,6 +10,15 @@ test('a titration gives the hardness in milligrams of calcium carbonate per litr
   assert.ok(Math.abs(r.mgPerL - 200.18) < 0.01, 'mg/L ' + r.mgPerL);
   assert.ok(Math.abs(r.ppm - r.mgPerL) < 1e-12);
   assert.ok(Math.abs(r.molesEdta - 1e-4) < 1e-15, 'moles ' + r.molesEdta);
+  assert.ok(Math.abs(r.equivalentCaco3Mg - 10.009) < 0.001, 'equivalent mass in the sample ' + r.equivalentCaco3Mg);
+});
+
+test('the mass of equivalent in the sample is the hardness times the sample volume, in milligrams', () => {
+  const r = H.fromTitration({ sampleVolumeMl: 50, edtaVolumeMl: 10, edtaMolarity: 0.01 });
+  assert.ok(Math.abs(r.equivalentCaco3Mg - r.mgPerL * 50 / 1000) < 1e-9, 'the two must agree');
+  const big = H.fromTitration({ sampleVolumeMl: 200, edtaVolumeMl: 10, edtaMolarity: 0.01 });
+  assert.ok(Math.abs(big.equivalentCaco3Mg - 10.009) < 0.001, 'the mass depends on the EDTA only');
+  assert.ok(big.mgPerL < r.mgPerL);
 });
 
 test('a bigger sample of the same water reads a lower hardness', () => {

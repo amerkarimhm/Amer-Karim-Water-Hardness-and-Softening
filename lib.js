@@ -29,7 +29,7 @@
       mgPerL: mg,
       ppm: mg,
       molesEdta: vEdta * mEdta / 1000,
-      equivalentCaco3Mg: vEdta * mEdta * CACO3 * 1000
+      equivalentCaco3Mg: vEdta * mEdta * CACO3
     };
   }
 

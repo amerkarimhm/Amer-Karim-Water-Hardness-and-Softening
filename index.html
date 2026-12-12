@@ -122,7 +122,7 @@ footer{text-align:center;color:var(--dim);font-size:.82rem;padding:8px 16px 30px
 
     try {
       var c = Hardness.classify({ mgPerL: t.mgPerL });
-      $('band').textContent = c.label + ' (' + c.band + ')';
+      $('band').textContent = c.label;
     } catch (e3) {
       $('band').textContent = '-';
       $('err').textContent = e3.message;
